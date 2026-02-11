@@ -1,0 +1,190 @@
+%-------------------------------------------------------%
+%		input parameters: interface framework			%
+%		lines starting with % are comments				%
+%		must have spaces around the equal sign "="		%
+%-------------------------------------------------------%
+
+%% the type of main code, including 
+%%		stable_system:	stable interface system;
+%%	load_stable_system:	stable interface system by loading existing files;
+%%		stable_bulk1:	stable left  bulk phase;
+%%		stable_bulk2:	stable right bulk phase;
+%%		proj_bulk1:		project left bulk phase;
+%%		proj_bulk2:		project right bulk phase;
+%%		com_bulk1:		left  bulk phase in the common space;
+%%		com_bulk2:		right bulk phase in the common space;
+%%		com_projmat:	the common projection matrix;
+%%		disp_density:	display densities according the files;
+
+main_type			= stable_system
+%main_type			= load_stable_system
+%main_type			= stable_bulk1
+%main_type			= proj_bulk1
+%main_type			= com_bulk1
+%main_type			= com_projmat
+%main_type			= disp_density
+
+
+%-------------------------------------------------------%
+%		model parameters including length scales	    %
+%-------------------------------------------------------%
+
+model_type			= LP	% the type of Landau model; LB/LP;
+iter_method			= APG	% the iteration method; SIS, APG, nAPG;
+print_level			= 5		% 0 is not displayed;
+
+scale_num			= 2		% the number of length scales;
+%% the values of length scale;
+scale_val			= 1.0	1.93185165257813662443
+
+model_xi			= 1.0	% the penalty factor; such as \xi^2/2 [(\Delta+1)\phi]^2;
+model_tau			= -0.01	% the coefficient before quadratic term;
+model_gamma			= 1.0	% the coefficient before cubic term;
+model_kappa			= 1.0	% the coefficient before quartic term;
+
+
+%-------------------------------------------------------%
+%			parameters for left bulk phase				%
+%-------------------------------------------------------%
+
+bulk1_phase			= 12fold	% the type of the left bulk phase;
+bulk1_print_level	= 1		% 0 is not displayed;
+
+bulk1_motion_order	= rotate_transl	% rotate, then translate; translate, then rotate;
+bulk1_rotate_order	= zii	% the rotation order; i: identity; x: around x-axis;
+
+%% rotation angles whose rule is determined 'rotate_order';
+bulk1_rotate_angle	= 26.565051177077990    0.0     0.0
+
+%% directly input rotation matrix by bulk1_rotate_order = direct;
+bulk1_rotateMat		= 
+
+%% translation along x,y,z-direction;
+bulk1_transl_var	= 0.0	0.0		0.0
+
+bulk1_Four_num		= 24	% the number of Fourier discrete points along each direction;
+bulk1_enlarge		= 2		% enlarge the plotting range for bulk phase;
+bulk1_plot_num		= 32	% the number of plotting points along each direction;
+
+bulk1_tol			= 1.0	-6	% the maximal tolerance error; such as 1.0e-6;
+bulk1_step_size		= 0.1	% the time steeping size;
+bulk1_iter_max		= 10000	% the maximal iterator;
+bulk1_print_step	= 1000	% the stepping size for printing data;
+bulk1_save_step		= 10000	% the stepping size for saving data;
+bulk1_save_type		= nnn	% followed by Fourier coefficients, density, plane wave; y: yes; n: no; 
+
+bulk1_opt_tol		= 1.0	-6 % the maximal tolerance energy error of optimization;
+bulk1_opt_iter_max	= 0	    % the maximal iterator of optimization;
+bulk1_opt_save_step	= 10	% the stepping size for saving data in optimization
+bulk1_box_bbType	= 1		% the type of BB stepping size in box optimization;
+bulk1_box_iter_max	= 50	% the maximal iterator in box optimization;
+bulk1_box_step_size	= 0.1	% the initial stepping size in box optimization;
+bulk1_box_tol		= 1.0	-6	% the maximal tolerance error in box optimization;
+
+
+%-------------------------------------------------------%
+%			parameters for right bulk phase				%
+%-------------------------------------------------------%
+
+bulk2_phase		= 12fold	% the type of the right bulk phase;
+bulk2_print_level	= 1		% 0 is not displayed;
+
+bulk2_motion_order	= rotate_transl	% rotate, then translate; translate, then rotate;
+bulk2_rotate_order	= zii	% the rotation order; i: identity; x: around x-axis;
+
+%% rotation angles whose rule is determined 'rotate_order';
+bulk2_rotate_angle	= -26.565051177077990   0.0     0.0
+
+%% directly input rotation matrix by bulk2_rotate_order = direct;
+bulk2_rotateMat		= 
+
+%% translation along x,y,z-direction;
+bulk2_transl_var	= 0.0	0.0	 0.0
+
+bulk2_Four_num		= 24		% the number of Fourier discrete points along each direction;
+bulk2_enlarge		= 2		% enlarge the plotting range for bulk phase;
+bulk2_plot_num		= 32	% the number of plotting points along each direction;
+
+bulk2_tol			= 1.0	-6	% the maximal tolerance error; such as 1.0e-6;
+bulk2_step_size		= 0.1	% the time steeping size;
+bulk2_iter_max		= 10000	% the maximal iterator;
+bulk2_print_step	= 1000	% the stepping size for printing data;
+bulk2_save_step		= 10000	% the stepping size for saving data;
+bulk2_save_type		= nnn	% followed by Fourier coefficients, density, plane wave; y: yes; n: no; 
+
+bulk2_opt_tol		= 1.0	-6 % the maximal tolerance energy error of optimization;
+bulk2_opt_iter_max	= 0	    % the maximal iterator of optimization;
+bulk2_opt_save_step	= 10	% the stepping size for saving data in optimization
+bulk2_box_bbType	= 1		% the type of BB stepping size in box optimization;
+bulk2_box_iter_max	= 50	% the maximal iterator in box optimization;
+bulk2_box_step_size	= 0.1	% the initial stepping size in box optimization;
+bulk2_box_tol		= 1.0	-6	% the maximal tolerance error in box optimization;
+
+
+%-------------------------------------------------------%
+%		the way to get the common projection matrix		%
+%-------------------------------------------------------%
+
+%% com_projmat_way = calculate: calculate the common projection matrix;
+%% com_projmat_way = direct:	directly input the common projection matrix;
+
+com_projmat_way		= calculate
+com_projmat_size	= 
+com_projmat_mat		=
+
+%-------------------------------------------------------%
+%			spatial discrete parameters					%
+%		parameters for interface framework				%
+%-------------------------------------------------------%
+
+GJP_degree			= 128	% the degree of General Jacobi Polynomial up to GJP_degree; (Nx)
+LGL_num				= 256	% the number of Legendre Gauss-Lobatto points; i.e. discrete x; (Mx)
+Four_num			= 72	% the number of Fourier discrete points along each direction;
+
+%% the distance between the two anchoring planes;
+%% x_range_type = direct	directly input x_range; (* 4*PI);
+%% x_range_type = cubePlane		input the x_range according to dirBox and rotation angles; (* 4*PI);
+x_range_type		= direct
+x_range				= 50.0
+
+smooth				= 0.1	% the smooth constant to connect the two bulk phases;
+initDist1			= 0.0	% the end position of the left bulk phase (initial value);
+initDist2			= 0.0	% the end position of the right bulk phase (initial value);
+searchReg			= 20	% the searching range of the computation of common matrix;
+
+
+%-------------------------------------------------------%
+%		iteration parameters for interface framework	%
+%-------------------------------------------------------%
+
+tol				    = 1.0	-5	% the maximal tolerance error; such as 1.0e-6;
+tolham              = 1.0   -12 %
+step_size			= 0.1	% the time steeping size;
+step_min			= 0.01	% the lower bound of time steeping size;
+step_max			= 1.0	% the upper bound of time steeping size;
+iter_load			= 0	    % the loading iterator;
+iter_max			= 1000  % the maximal iterator;
+print_step			= 1		% the stepping size for printing data;
+save_step			= 1000	% the stepping size for saving data;
+save_type			= nnn	% followed by rhoJCplx, density, vtk density; y: yes; n: no; 
+
+
+%-------------------------------------------------------%
+%		iteration parameters for APG_BDF2 method		%
+%-------------------------------------------------------%
+
+bdf_tol			= 5.0	-4	% the maximal tolerance error; such as 1.0e-6;
+bdf_step_size		= 2.0		% the time steeping size of Newton method;
+
+
+%-------------------------------------------------------%
+%		plotting parameters for interface framework		%
+%-------------------------------------------------------%
+
+y_start			= 0.0		% the plot range along y-direction; (y_range * 2*PI);
+z_start			= 0.0		% the plot range along z-direction for 3D phases; (z_range * 2*PI);
+y_range			= 60.0		% the plot range along y-direction; (y_range * 2*PI);
+z_range			= 60.0		% the plot range along z-direction for 3D phases; (z_range * 2*PI);
+y_num			= 120	        % the number of discrete points along y-direction;
+z_num			= 120	        % the number of discrete points along z-direction;
+
